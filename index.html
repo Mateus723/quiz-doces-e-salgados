@@ -21,6 +21,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1616305733629681');
 fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name:'Quiz Doces e Salgados para Vender', content_ids:['doces-e-salgados-para-vender'], content_type:'product', value:27.00, currency:'BRL'});
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1616305733629681&ev=PageView&noscript=1"
@@ -460,6 +461,13 @@ src="https://www.facebook.com/tr?id=1616305733629681&ev=PageView&noscript=1"
   // Exposto para testes automatizados (não afeta o uso normal).
   window.__quiz = { computeResultado: computeResultado, PERGUNTAS: PERGUNTAS, CHECKOUT: CHECKOUT };
 })();
+</script>
+<script>
+document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
+  a.addEventListener('click', function(){
+    try{ if(typeof fbq==='function') fbq('track','InitiateCheckout',{content_name:'Doces e Salgados para Vender',content_ids:['doces-e-salgados-para-vender'],value:27.00,currency:'BRL'}); }catch(e){}
+  });
+});
 </script>
 </body>
 </html>
